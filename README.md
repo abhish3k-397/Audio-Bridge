@@ -13,6 +13,7 @@ A GTK 4 application to output audio to multiple devices simultaneously (Bluetoot
 ## Prerequisites
 
 Install the required packages for your distro:
+(the install.sh script auto installs these if not avilable but if it fails then install manually)
 
 - **Ubuntu / Debian**: `sudo apt install python3-gi gir1.2-gtk-4.0 pulseaudio-utils`
 - **Fedora**: `sudo dnf install python3-gobject gtk4 pulseaudio-utils`
