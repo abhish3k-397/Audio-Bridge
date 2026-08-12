@@ -107,34 +107,67 @@ class PulseAudioManager:
 
 
 class AudioBridgeWindow(Gtk.ApplicationWindow):
+    @staticmethod
+    def _detect_system_dark():
+        """Detect if the system is using a dark theme."""
+        # 1. Check GTK's own dark theme preference
+        settings = Gtk.Settings.get_default()
+        if settings and settings.get_property("gtk-application-prefer-dark-theme"):
+            return True
+        # 2. Check GNOME/freedesktop color-scheme setting
+        try:
+            out = subprocess.check_output(
+                ["gsettings", "get", "org.gnome.desktop.interface", "color-scheme"],
+                stderr=subprocess.DEVNULL
+            ).decode().strip().strip("'")
+            if "dark" in out:
+                return True
+            if "light" in out or "default" in out:
+                return False
+        except Exception:
+            pass
+        # 3. Check if the current GTK theme name contains "dark"
+        if settings:
+            theme = settings.get_property("gtk-theme-name") or ""
+            if "dark" in theme.lower():
+                return True
+        # Default to dark
+        return True
+
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.set_default_size(520, 700)
-        self.set_title("AudioBridge")
+        self.set_title("")
         self.add_css_class("app-window")
 
-        root = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=0)
+        # Match system theme
+        self._is_dark = self._detect_system_dark()
+        self.add_css_class("theme-dark" if self._is_dark else "theme-light")
 
-        # ── Header ──
-        hbar = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=0)
-        hbar.add_css_class("header-bar-custom")
+        # ── Custom Titlebar (replaces system CSD) ──
+        titlebar = Gtk.HeaderBar()
+        titlebar.set_show_title_buttons(True)
+        titlebar.set_title_widget(Gtk.Box())  # suppress default center title
 
-        logo_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=0)
-        logo_box.set_hexpand(True)
         logo_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=0)
         l1 = Gtk.Label(label="AUDIO"); l1.add_css_class("app-logo-dim")
         l2 = Gtk.Label(label="BRIDGE"); l2.add_css_class("app-logo")
         logo_row.append(l1); logo_row.append(l2)
-        logo_box.append(logo_row)
-        sub = Gtk.Label(label="MULTI-OUTPUT ROUTING"); sub.set_halign(Gtk.Align.START)
-        sub.add_css_class("header-subtitle"); logo_box.append(sub)
-        hbar.append(logo_box)
+        titlebar.pack_start(logo_row)
+
+        # Theme toggle — label shows the theme you can switch TO
+        toggle_label = "LIGHT" if self._is_dark else "DARK"
+        self.theme_btn = Gtk.Button(label=toggle_label); self.theme_btn.add_css_class("btn-refresh")
+        self.theme_btn.connect("clicked", self.toggle_theme)
+        titlebar.pack_end(self.theme_btn)
 
         refresh_btn = Gtk.Button(label="REFRESH"); refresh_btn.add_css_class("btn-refresh")
-        refresh_btn.set_valign(Gtk.Align.CENTER)
         refresh_btn.connect("clicked", self.refresh_data)
-        hbar.append(refresh_btn)
-        root.append(hbar)
+        titlebar.pack_end(refresh_btn)
+
+        self.set_titlebar(titlebar)
+
+        root = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=0)
 
         # ── Scrolled Content ──
         scrolled = Gtk.ScrolledWindow(); scrolled.set_hexpand(True); scrolled.set_vexpand(True)
@@ -177,6 +210,18 @@ class AudioBridgeWindow(Gtk.ApplicationWindow):
 
         scrolled.set_child(content); root.append(scrolled); self.set_child(root)
         self.refresh_data(None)
+
+    # ── Theme Toggle ──
+    def toggle_theme(self, _btn):
+        if self._is_dark:
+            self.remove_css_class("theme-dark")
+            self.add_css_class("theme-light")
+            self.theme_btn.set_label("DARK")
+        else:
+            self.remove_css_class("theme-light")
+            self.add_css_class("theme-dark")
+            self.theme_btn.set_label("LIGHT")
+        self._is_dark = not self._is_dark
 
     # ── Selection ──
     def on_selection_changed(self, listbox):
@@ -342,7 +387,8 @@ class AudioBridgeApp(Gtk.Application):
         path = os.path.join(os.path.dirname(os.path.realpath(__file__)), 'style.css')
         if os.path.exists(path):
             css.load_from_path(path)
-            Gtk.StyleContext.add_provider_for_display(Gdk.Display.get_default(), css, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
+            # Priority USER (800) overrides system theme completely
+            Gtk.StyleContext.add_provider_for_display(Gdk.Display.get_default(), css, Gtk.STYLE_PROVIDER_PRIORITY_USER)
 
 
 if __name__ == '__main__':
