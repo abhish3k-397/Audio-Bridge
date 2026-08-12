@@ -1,0 +1,336 @@
+/* ============================================================
+   AudioBridge – Dual-tone Dark Theme  (Charcoal + Cyan)
+   ============================================================ */
+
+/* ── Foundations ─────────────────────────────────────────────── */
+window.app-window {
+    background-color: #0c0e14;
+    color: #e4e7ef;
+}
+
+/* ── Custom Header Bar ───────────────────────────────────────── */
+.header-bar-custom {
+    background-color: #10131a;
+    border-bottom: 1px solid #1b1e2a;
+    padding: 14px 24px;
+}
+
+label.app-logo {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    color: #00e5c3;
+}
+
+label.app-logo-dim {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    color: #ffffff;
+}
+
+label.header-subtitle {
+    font-size: 12px;
+    color: #525a72;
+    margin-top: 2px;
+    letter-spacing: 0.3px;
+}
+
+/* ── Section Labels ──────────────────────────────────────────── */
+label.section-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: #525a72;
+    letter-spacing: 1.2px;
+    margin-top: 20px;
+    margin-bottom: 8px;
+}
+
+label.section-count {
+    font-size: 11px;
+    font-weight: 600;
+    color: #00e5c3;
+    margin-top: 20px;
+    margin-bottom: 8px;
+    margin-start: 6px;
+}
+
+/* ── Device Lists ────────────────────────────────────────────── */
+list.device-list {
+    background-color: #12151e;
+    border-radius: 14px;
+    border: 1px solid #1c1f2e;
+}
+
+list.combined-list {
+    background-color: #12151e;
+    border-radius: 14px;
+    border: 1px solid #1c1f2e;
+}
+
+/* ── Device Rows (shared) ────────────────────────────────────── */
+row.device-row {
+    padding: 14px 18px;
+    border-bottom: 1px solid #181b27;
+    transition: background-color 150ms ease;
+}
+
+row.device-row:last-child {
+    border-bottom: none;
+}
+
+row.device-row:hover {
+    background-color: #161927;
+}
+
+row.device-row:selected {
+    background-color: rgba(0, 229, 195, 0.07);
+    border-left: 3px solid #00e5c3;
+}
+
+/* ── Device Info Labels ──────────────────────────────────────── */
+label.device-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #e4e7ef;
+}
+
+label.device-id {
+    font-size: 11px;
+    color: #3e455a;
+    font-family: monospace;
+    margin-top: 2px;
+}
+
+/* ── Status Indicator Dot ────────────────────────────────────── */
+.status-dot {
+    min-width: 8px;
+    min-height: 8px;
+    border-radius: 50%;
+    margin-end: 10px;
+}
+
+.status-dot.active {
+    background-color: #00e5c3;
+    box-shadow: 0 0 6px rgba(0, 229, 195, 0.5);
+}
+
+.status-dot.inactive {
+    background-color: #2a2f40;
+}
+
+/* ── Badges ──────────────────────────────────────────────────── */
+label.badge-default {
+    background-color: rgba(0, 229, 195, 0.12);
+    color: #00e5c3;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 10px;
+    letter-spacing: 0.5px;
+}
+
+label.badge-combined {
+    background-color: rgba(129, 140, 248, 0.12);
+    color: #818cf8;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 10px;
+    letter-spacing: 0.5px;
+}
+
+/* ── Buttons ─────────────────────────────────────────────────── */
+button.btn-primary {
+    background: linear-gradient(135deg, #00e5c3 0%, #00b4d8 100%);
+    color: #0c0e14;
+    font-weight: 700;
+    font-size: 13px;
+    border-radius: 10px;
+    border: none;
+    padding: 10px 22px;
+    min-height: 42px;
+    letter-spacing: 0.3px;
+    transition: all 200ms ease;
+}
+
+button.btn-primary:hover {
+    background: linear-gradient(135deg, #33edd3 0%, #33c5e3 100%);
+    box-shadow: 0 4px 16px rgba(0, 229, 195, 0.25);
+}
+
+button.btn-primary:active {
+    background: linear-gradient(135deg, #00c9a8 0%, #0096b3 100%);
+}
+
+button.btn-primary:disabled {
+    background: #1a1d2a;
+    color: #3e455a;
+    box-shadow: none;
+}
+
+button.btn-ghost {
+    background-color: transparent;
+    color: #525a72;
+    border-radius: 8px;
+    border: 1px solid #1c1f2e;
+    padding: 6px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    transition: all 150ms ease;
+}
+
+button.btn-ghost:hover {
+    background-color: #1a1d2a;
+    color: #e4e7ef;
+    border-color: #2a2f40;
+}
+
+button.btn-accent {
+    background-color: rgba(0, 229, 195, 0.08);
+    color: #00e5c3;
+    border-radius: 8px;
+    border: 1px solid rgba(0, 229, 195, 0.18);
+    padding: 6px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    transition: all 150ms ease;
+}
+
+button.btn-accent:hover {
+    background-color: rgba(0, 229, 195, 0.15);
+    border-color: rgba(0, 229, 195, 0.35);
+}
+
+button.btn-danger {
+    background-color: rgba(248, 113, 113, 0.08);
+    color: #f87171;
+    border-radius: 8px;
+    border: 1px solid rgba(248, 113, 113, 0.18);
+    padding: 6px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    transition: all 150ms ease;
+}
+
+button.btn-danger:hover {
+    background-color: #f87171;
+    color: #0c0e14;
+    border-color: #f87171;
+}
+
+button.btn-refresh {
+    background-color: transparent;
+    color: #3e455a;
+    border-radius: 8px;
+    border: none;
+    padding: 6px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    transition: color 150ms ease;
+}
+
+button.btn-refresh:hover {
+    color: #00e5c3;
+}
+
+/* ── Volume Row ──────────────────────────────────────────────── */
+.hw-volume-row {
+    padding: 6px 0 2px 0;
+}
+
+/* ── Combined Card ───────────────────────────────────────────── */
+.combined-card-inner {
+    padding: 2px 0;
+}
+
+.slaves-volume-box {
+    background-color: #0f1119;
+    border-radius: 10px;
+    padding: 12px 14px;
+    border: 1px solid #181b27;
+    margin-top: 10px;
+}
+
+label.slaves-section-title {
+    font-size: 10px;
+    font-weight: 700;
+    color: #3e455a;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+/* ── Slave Volume Rows ───────────────────────────────────────── */
+.slave-volume-row {
+    padding: 8px 0;
+}
+
+label.slave-name-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #c9cdd9;
+}
+
+label.slave-id-label {
+    font-size: 10px;
+    color: #3e455a;
+    font-family: monospace;
+    margin-top: 1px;
+}
+
+label.volume-value-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #00e5c3;
+    min-width: 36px;
+}
+
+/* ── GTK Scale (volume slider) ───────────────────────────────── */
+scale.volume-slider trough {
+    background-color: #1a1d2a;
+    border-radius: 3px;
+    min-height: 4px;
+}
+
+scale.volume-slider highlight {
+    background: linear-gradient(90deg, #00e5c3 0%, #00b4d8 100%);
+    border-radius: 3px;
+    min-height: 4px;
+}
+
+scale.volume-slider slider {
+    background-color: #00e5c3;
+    border: none;
+    border-radius: 50%;
+    min-width: 12px;
+    min-height: 12px;
+    margin: -4px 0;
+    box-shadow: 0 0 8px rgba(0, 229, 195, 0.35);
+    transition: all 120ms ease;
+}
+
+scale.volume-slider slider:hover {
+    min-width: 14px;
+    min-height: 14px;
+    margin: -5px 0;
+    box-shadow: 0 0 12px rgba(0, 229, 195, 0.5);
+}
+
+scale.volume-slider slider:active {
+    background-color: #ffffff;
+    box-shadow: 0 0 14px rgba(0, 229, 195, 0.6);
+}
+
+/* ── Empty State ─────────────────────────────────────────────── */
+label.empty-state {
+    font-size: 13px;
+    color: #2a2f40;
+    font-style: italic;
+    padding: 20px 0;
+}
+
+/* ── Separator ───────────────────────────────────────────────── */
+separator.spacer {
+    background-color: transparent;
+    min-height: 8px;
+}
