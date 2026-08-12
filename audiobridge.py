@@ -109,28 +109,28 @@ class PulseAudioManager:
 class AudioBridgeWindow(Gtk.ApplicationWindow):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        self.set_default_size(540, 720)
+        self.set_default_size(520, 700)
         self.set_title("AudioBridge")
         self.add_css_class("app-window")
 
         root = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=0)
 
-        # ── Header Bar ──
+        # ── Header ──
         hbar = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=0)
         hbar.add_css_class("header-bar-custom")
 
         logo_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=0)
         logo_box.set_hexpand(True)
         logo_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=0)
-        l1 = Gtk.Label(label="Audio"); l1.add_css_class("app-logo-dim")
-        l2 = Gtk.Label(label="Bridge"); l2.add_css_class("app-logo")
+        l1 = Gtk.Label(label="AUDIO"); l1.add_css_class("app-logo-dim")
+        l2 = Gtk.Label(label="BRIDGE"); l2.add_css_class("app-logo")
         logo_row.append(l1); logo_row.append(l2)
         logo_box.append(logo_row)
-        sub = Gtk.Label(label="Combine & stream audio to multiple outputs"); sub.set_halign(Gtk.Align.START)
+        sub = Gtk.Label(label="MULTI-OUTPUT ROUTING"); sub.set_halign(Gtk.Align.START)
         sub.add_css_class("header-subtitle"); logo_box.append(sub)
         hbar.append(logo_box)
 
-        refresh_btn = Gtk.Button(label="⟳ Refresh"); refresh_btn.add_css_class("btn-refresh")
+        refresh_btn = Gtk.Button(label="REFRESH"); refresh_btn.add_css_class("btn-refresh")
         refresh_btn.set_valign(Gtk.Align.CENTER)
         refresh_btn.connect("clicked", self.refresh_data)
         hbar.append(refresh_btn)
@@ -141,12 +141,12 @@ class AudioBridgeWindow(Gtk.ApplicationWindow):
         scrolled.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
 
         content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=0)
-        content.set_margin_top(16); content.set_margin_bottom(28)
-        content.set_margin_start(24); content.set_margin_end(24)
+        content.set_margin_top(8); content.set_margin_bottom(28)
+        content.set_margin_start(20); content.set_margin_end(20)
 
-        # Output Devices section header
+        # Output Devices
         self.dev_header_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=0)
-        dl = Gtk.Label(label="AVAILABLE OUTPUT DEVICES"); dl.set_halign(Gtk.Align.START); dl.add_css_class("section-title")
+        dl = Gtk.Label(label="OUTPUTS"); dl.set_halign(Gtk.Align.START); dl.add_css_class("section-title")
         self.dev_header_box.append(dl)
         self.dev_count_label = Gtk.Label(label=""); self.dev_count_label.add_css_class("section-count")
         self.dev_header_box.append(self.dev_count_label)
@@ -158,14 +158,14 @@ class AudioBridgeWindow(Gtk.ApplicationWindow):
         content.append(self.device_list)
 
         # Combine button
-        self.combine_btn = Gtk.Button(label="Select 2+ devices to combine")
+        self.combine_btn = Gtk.Button(label="SELECT 2+ TO COMBINE")
         self.combine_btn.add_css_class("btn-primary"); self.combine_btn.set_sensitive(False)
-        self.combine_btn.set_margin_top(16); self.combine_btn.connect("clicked", self.on_combine_clicked)
+        self.combine_btn.set_margin_top(14); self.combine_btn.connect("clicked", self.on_combine_clicked)
         content.append(self.combine_btn)
 
-        # Active Combinations section header
+        # Active Combinations
         self.comb_header_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=0)
-        cl = Gtk.Label(label="ACTIVE AUDIO BRIDGES"); cl.set_halign(Gtk.Align.START); cl.add_css_class("section-title")
+        cl = Gtk.Label(label="ACTIVE BRIDGES"); cl.set_halign(Gtk.Align.START); cl.add_css_class("section-title")
         self.comb_header_box.append(cl)
         self.comb_count_label = Gtk.Label(label=""); self.comb_count_label.add_css_class("section-count")
         self.comb_header_box.append(self.comb_count_label)
@@ -182,16 +182,16 @@ class AudioBridgeWindow(Gtk.ApplicationWindow):
     def on_selection_changed(self, listbox):
         count = len(listbox.get_selected_rows())
         if count >= 2:
-            self.combine_btn.set_label(f"⚡ Combine {count} Selected Devices")
+            self.combine_btn.set_label(f"COMBINE {count} OUTPUTS")
             self.combine_btn.set_sensitive(True)
         else:
-            self.combine_btn.set_label("Select 2+ devices to combine")
+            self.combine_btn.set_label("SELECT 2+ TO COMBINE")
             self.combine_btn.set_sensitive(False)
 
     def on_combine_clicked(self, button):
         rows = self.device_list.get_selected_rows()
         if len(rows) < 2: return
-        button.set_label("Creating Bridge…"); button.set_sensitive(False)
+        button.set_label("ROUTING..."); button.set_sensitive(False)
         PulseAudioManager.create_combined([r.sink_name for r in rows])
         self.refresh_data(None)
 
@@ -204,36 +204,24 @@ class AudioBridgeWindow(Gtk.ApplicationWindow):
         modules = PulseAudioManager.get_combined_modules()
         default = PulseAudioManager.get_default_sink()
 
-        self.dev_count_label.set_text(f"{len(sinks)}")
+        self.dev_count_label.set_text(str(len(sinks)))
         for s in sinks: self.device_list.append(self._hw_row(s, default))
 
-        self.comb_count_label.set_text(f"{len(modules)}")
+        self.comb_count_label.set_text(str(len(modules)))
         if not modules:
             row = Gtk.ListBoxRow(); row.set_selectable(False)
-            lbl = Gtk.Label(label="No active combined bridges"); lbl.add_css_class("empty-state")
+            lbl = Gtk.Label(label="NO ACTIVE BRIDGES"); lbl.add_css_class("empty-state")
             row.set_child(lbl); self.combined_list.append(row)
         else:
             for m in modules: self.combined_list.append(self._comb_row(m, default, sinks))
         self.on_selection_changed(self.device_list)
 
-    def _get_device_icon(self, sink):
-        desc = (sink.get('description', '') + ' ' + sink.get('name', '')).lower()
-        if 'bluez' in desc or 'bluetooth' in desc: return "🎧"
-        elif 'headphone' in desc or 'headset' in desc: return "🎧"
-        elif 'hdmi' in desc or 'displayport' in desc: return "🖥️"
-        elif 'combined' in desc: return "⚡"
-        else: return "🔊"
-
     # ── Hardware Row ──
     def _hw_row(self, sink, default):
         row = Gtk.ListBoxRow(); row.sink_name = sink['name']; row.add_css_class("device-row")
-        outer = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
+        outer = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
 
         top = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
-        
-        # Icon
-        icon_lbl = Gtk.Label(label=self._get_device_icon(sink)); icon_lbl.add_css_class("device-icon")
-        icon_lbl.set_valign(Gtk.Align.CENTER); top.append(icon_lbl)
 
         # Status dot
         dot = Gtk.Box(); dot.add_css_class("status-dot")
@@ -249,13 +237,13 @@ class AudioBridgeWindow(Gtk.ApplicationWindow):
         if sink['name'] == default:
             b = Gtk.Label(label="DEFAULT"); b.add_css_class("badge-default"); b.set_valign(Gtk.Align.CENTER); top.append(b)
         else:
-            btn = Gtk.Button(label="Set Default"); btn.add_css_class("btn-ghost"); btn.set_valign(Gtk.Align.CENTER)
+            btn = Gtk.Button(label="DEFAULT"); btn.add_css_class("btn-ghost"); btn.set_valign(Gtk.Align.CENTER)
             btn.connect("clicked", lambda b, n=sink['name']: self.on_set_default(n)); top.append(btn)
         outer.append(top)
 
-        # Volume bar
+        # Volume fader
         vol_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
-        vol_row.add_css_class("hw-volume-row"); vol_row.set_margin_start(34)
+        vol_row.add_css_class("hw-volume-row"); vol_row.set_margin_start(16)
         adj = Gtk.Adjustment(value=sink.get('volume', 100), lower=0, upper=100, step_increment=1, page_increment=10, page_size=0)
         scale = Gtk.Scale(orientation=Gtk.Orientation.HORIZONTAL, adjustment=adj)
         scale.set_draw_value(False); scale.add_css_class("volume-slider"); scale.set_hexpand(True)
@@ -272,7 +260,7 @@ class AudioBridgeWindow(Gtk.ApplicationWindow):
     # ── Combined Row ──
     def _comb_row(self, mod, default, sinks):
         row = Gtk.ListBoxRow(); row.add_css_class("device-row"); row.set_selectable(False)
-        card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8); card.add_css_class("combined-card-inner")
+        card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6); card.add_css_class("combined-card-inner")
 
         sink_name = mod.get('arguments', {}).get('sink_name', 'combined')
         slaves_str = mod.get('arguments', {}).get('slaves', '')
@@ -280,35 +268,32 @@ class AudioBridgeWindow(Gtk.ApplicationWindow):
 
         # Header
         hdr = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
-        icon_lbl = Gtk.Label(label="⚡"); icon_lbl.add_css_class("device-icon"); icon_lbl.set_valign(Gtk.Align.CENTER)
-        hdr.append(icon_lbl)
-
         info = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2); info.set_hexpand(True)
 
-        desc = f"Combined Bridge Output"
+        desc = "Combined Output"
         for s in sinks:
             if s['name'] == sink_name: desc = s.get('description', desc); break
         n = Gtk.Label(label=desc); n.set_halign(Gtk.Align.START); n.add_css_class("device-name"); info.append(n)
         i = Gtk.Label(label=sink_name); i.set_halign(Gtk.Align.START); i.add_css_class("device-id"); i.set_ellipsize(3)
         info.append(i); hdr.append(info)
 
-        cb = Gtk.Label(label=f"{len(slave_names)} DEVICES"); cb.add_css_class("badge-combined"); cb.set_valign(Gtk.Align.CENTER)
+        cb = Gtk.Label(label=f"{len(slave_names)} CH"); cb.add_css_class("badge-combined"); cb.set_valign(Gtk.Align.CENTER)
         hdr.append(cb)
 
         if sink_name == default:
             b = Gtk.Label(label="DEFAULT"); b.add_css_class("badge-default"); b.set_valign(Gtk.Align.CENTER); hdr.append(b)
         else:
-            btn = Gtk.Button(label="Set Default"); btn.add_css_class("btn-accent"); btn.set_valign(Gtk.Align.CENTER)
+            btn = Gtk.Button(label="DEFAULT"); btn.add_css_class("btn-accent"); btn.set_valign(Gtk.Align.CENTER)
             btn.connect("clicked", lambda b, n=sink_name: self.on_set_default(n)); hdr.append(btn)
 
-        ubtn = Gtk.Button(label="Remove"); ubtn.add_css_class("btn-danger"); ubtn.set_valign(Gtk.Align.CENTER)
+        ubtn = Gtk.Button(label="REMOVE"); ubtn.add_css_class("btn-danger"); ubtn.set_valign(Gtk.Align.CENTER)
         ubtn.connect("clicked", lambda b, i=mod['id']: self.on_unload(i)); hdr.append(ubtn)
         card.append(hdr)
 
         # Slave volumes
         if slave_names:
-            vbox = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6); vbox.add_css_class("slaves-volume-box")
-            title = Gtk.Label(label="SLAVE DEVICE VOLUMES"); title.set_halign(Gtk.Align.START); title.add_css_class("slaves-section-title")
+            vbox = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4); vbox.add_css_class("slaves-volume-box")
+            title = Gtk.Label(label="CHANNEL LEVELS"); title.set_halign(Gtk.Align.START); title.add_css_class("slaves-section-title")
             vbox.append(title)
 
             for sn in slave_names:
@@ -317,10 +302,6 @@ class AudioBridgeWindow(Gtk.ApplicationWindow):
                 sv = ss.get('volume', 100) if ss else 100
 
                 sr = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10); sr.add_css_class("slave-volume-row")
-                
-                s_icon = Gtk.Label(label=self._get_device_icon({'description': sd, 'name': sn})); s_icon.set_valign(Gtk.Align.CENTER)
-                sr.append(s_icon)
-
                 si = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=1); si.set_hexpand(True)
                 sl = Gtk.Label(label=sd); sl.set_halign(Gtk.Align.START); sl.add_css_class("slave-name-label"); sl.set_ellipsize(3); si.append(sl)
                 sid = Gtk.Label(label=sn); sid.set_halign(Gtk.Align.START); sid.add_css_class("slave-id-label"); sid.set_ellipsize(3); si.append(sid)

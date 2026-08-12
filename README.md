@@ -8,6 +8,7 @@ A GTK 4 application to output audio to multiple devices simultaneously (Bluetoot
 - Individual per-device volume controls
 - Set default audio device with one click
 - PipeWire and PulseAudio support
+(Basically this will allow you to output the same audio into multiple devices blutoooth + wired 3.5mm + wired type C like that by creating a custom audio sink)
 
 ## Prerequisites
 

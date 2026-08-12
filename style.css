@@ -1,343 +1,331 @@
 /* ============================================================
-   AudioBridge – Ultra-Modern Glassmorphic Cyber Dark Theme
+   AudioBridge – Studio Console Theme
+   Monochrome · Monospace · Mixing-Desk Aesthetic
    ============================================================ */
 
 /* ── Foundations ─────────────────────────────────────────────── */
 window.app-window {
-    background-color: #0b0d14;
-    color: #f1f5f9;
-    font-family: system-ui, -apple-system, Cantarell, "Segoe UI", Roboto, sans-serif;
+    background-color: #0a0a0a;
+    color: #e8e8e8;
 }
 
 /* ── Header Bar ─────────────────────────────────────────────── */
 .header-bar-custom {
-    background: linear-gradient(180deg, rgba(19, 22, 41, 0.8) 0%, rgba(11, 13, 20, 0.6) 100%);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-    padding: 18px 24px;
+    background-color: #0a0a0a;
+    border-bottom: 1px solid #222222;
+    padding: 16px 24px;
 }
 
 label.app-logo {
-    font-size: 24px;
-    font-weight: 800;
-    letter-spacing: -0.5px;
-    color: #6366f1;
-    background: linear-gradient(135deg, #818cf8 0%, #38bdf8 100%);
-}
-
-label.app-logo-dim {
-    font-size: 24px;
-    font-weight: 800;
-    letter-spacing: -0.5px;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 2px;
     color: #ffffff;
 }
 
+label.app-logo-dim {
+    font-size: 20px;
+    font-weight: 300;
+    letter-spacing: 2px;
+    color: #666666;
+}
+
 label.header-subtitle {
-    font-size: 12px;
-    color: #64748b;
-    margin-top: 3px;
-    letter-spacing: 0.2px;
-    font-weight: 500;
+    font-size: 11px;
+    color: #444444;
+    margin-top: 4px;
+    letter-spacing: 1px;
+    font-weight: 400;
 }
 
 /* ── Section Titles ─────────────────────────────────────────── */
 label.section-title {
-    font-size: 11px;
-    font-weight: 800;
-    color: #475569;
-    letter-spacing: 1.5px;
-    margin-top: 24px;
-    margin-bottom: 10px;
+    font-size: 10px;
+    font-weight: 700;
+    color: #555555;
+    letter-spacing: 2.5px;
+    margin-top: 28px;
+    margin-bottom: 12px;
 }
 
 label.section-count {
-    font-size: 11px;
+    font-size: 10px;
     font-weight: 700;
-    color: #38bdf8;
-    background: rgba(56, 189, 248, 0.12);
-    border-radius: 12px;
-    padding: 2px 8px;
-    margin-top: 24px;
-    margin-bottom: 10px;
+    color: #888888;
+    letter-spacing: 1px;
+    margin-top: 28px;
+    margin-bottom: 12px;
     margin-start: 8px;
 }
 
-/* ── Lists ─────────────────────────────────────────────────── */
+/* ── Lists ──────────────────────────────────────────────────── */
 list.device-list, list.combined-list {
     background-color: transparent;
-    border-radius: 16px;
+    border-radius: 0;
     border: none;
 }
 
 /* ── Device Rows ────────────────────────────────────────────── */
 row.device-row {
-    background-color: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.07);
-    border-radius: 16px;
-    margin-bottom: 10px;
-    padding: 16px 20px;
-    transition: all 200ms cubic-bezier(0.4, 0, 0.2, 1);
+    background-color: #111111;
+    border: 1px solid #1e1e1e;
+    border-radius: 4px;
+    margin-bottom: 6px;
+    padding: 14px 18px;
+    transition: all 150ms ease;
 }
 
 row.device-row:hover {
-    background-color: rgba(255, 255, 255, 0.055);
-    border-color: rgba(129, 140, 248, 0.3);
-    transform: translateY(-1px);
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+    background-color: #161616;
+    border-color: #333333;
 }
 
 row.device-row:selected {
-    background: linear-gradient(135deg, rgba(99, 102, 241, 0.12) 0%, rgba(56, 189, 248, 0.08) 100%);
-    border: 1.5px solid #6366f1;
-    box-shadow: 0 0 16px rgba(99, 102, 241, 0.25);
+    background-color: #141414;
+    border: 1px solid #ffffff;
 }
 
-/* ── Device Info & Icon ─────────────────────────────────────── */
-label.device-icon {
-    font-size: 20px;
-    margin-end: 12px;
-}
-
+/* ── Device Info ────────────────────────────────────────────── */
 label.device-name {
-    font-size: 15px;
-    font-weight: 700;
-    color: #f8fafc;
-    letter-spacing: -0.2px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #e8e8e8;
+    letter-spacing: 0.5px;
 }
 
 label.device-id {
-    font-size: 11px;
-    color: #475569;
+    font-size: 10px;
+    color: #3a3a3a;
     font-family: monospace;
-    margin-top: 3px;
+    margin-top: 2px;
+    letter-spacing: 0.3px;
 }
 
-/* ── Status Indicator Dot ────────────────────────────────────── */
+/* ── Status Indicator ────────────────────────────────────────── */
 .status-dot {
-    min-width: 8px;
-    min-height: 8px;
+    min-width: 6px;
+    min-height: 6px;
     border-radius: 50%;
     margin-end: 10px;
 }
 
 .status-dot.active {
-    background-color: #10b981;
-    box-shadow: 0 0 10px rgba(16, 185, 129, 0.6);
+    background-color: #ffffff;
+    box-shadow: 0 0 6px rgba(255, 255, 255, 0.4);
 }
 
 .status-dot.inactive {
-    background-color: #334155;
+    background-color: #2a2a2a;
+    border: 1px solid #333333;
 }
 
 /* ── Badges ──────────────────────────────────────────────────── */
 label.badge-default {
-    background: linear-gradient(135deg, rgba(16, 185, 129, 0.2) 0%, rgba(5, 150, 105, 0.2) 100%);
-    color: #34d399;
-    border: 1px solid rgba(52, 211, 153, 0.3);
-    font-size: 10px;
-    font-weight: 800;
-    padding: 4px 12px;
-    border-radius: 20px;
-    letter-spacing: 0.8px;
+    background-color: #ffffff;
+    color: #0a0a0a;
+    font-size: 9px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 2px;
+    letter-spacing: 1.5px;
 }
 
 label.badge-combined {
-    background: linear-gradient(135deg, rgba(99, 102, 241, 0.2) 0%, rgba(139, 92, 246, 0.2) 100%);
-    color: #a78bfa;
-    border: 1px solid rgba(167, 139, 250, 0.3);
-    font-size: 10px;
-    font-weight: 800;
-    padding: 4px 12px;
-    border-radius: 20px;
-    letter-spacing: 0.8px;
+    background-color: transparent;
+    color: #666666;
+    border: 1px solid #333333;
+    font-size: 9px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 2px;
+    letter-spacing: 1.5px;
 }
 
 /* ── Buttons ─────────────────────────────────────────────────── */
 button.btn-primary {
-    background: linear-gradient(135deg, #6366f1 0%, #38bdf8 100%);
-    color: #ffffff;
-    font-weight: 800;
-    font-size: 14px;
-    border-radius: 14px;
+    background-color: #ffffff;
+    color: #0a0a0a;
+    font-weight: 700;
+    font-size: 12px;
+    border-radius: 3px;
     border: none;
     padding: 12px 24px;
-    min-height: 48px;
-    letter-spacing: 0.3px;
-    box-shadow: 0 4px 20px rgba(99, 102, 241, 0.3);
-    transition: all 200ms ease;
+    min-height: 44px;
+    letter-spacing: 2px;
+    transition: all 150ms ease;
 }
 
 button.btn-primary:hover {
-    background: linear-gradient(135deg, #4f46e5 0%, #0284c7 100%);
-    box-shadow: 0 6px 24px rgba(99, 102, 241, 0.45);
-    transform: translateY(-1px);
+    background-color: #cccccc;
 }
 
 button.btn-primary:active {
-    transform: translateY(0);
+    background-color: #999999;
 }
 
 button.btn-primary:disabled {
-    background: rgba(255, 255, 255, 0.05);
-    color: #475569;
-    box-shadow: none;
-    border: 1px solid rgba(255, 255, 255, 0.05);
+    background-color: #111111;
+    color: #333333;
+    border: 1px solid #1e1e1e;
 }
 
 button.btn-ghost {
-    background-color: rgba(255, 255, 255, 0.04);
-    color: #94a3b8;
-    border-radius: 10px;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    padding: 6px 14px;
-    font-size: 12px;
+    background-color: transparent;
+    color: #555555;
+    border-radius: 3px;
+    border: 1px solid #2a2a2a;
+    padding: 5px 12px;
+    font-size: 10px;
     font-weight: 600;
+    letter-spacing: 1px;
     transition: all 150ms ease;
 }
 
 button.btn-ghost:hover {
-    background-color: rgba(255, 255, 255, 0.09);
     color: #ffffff;
-    border-color: rgba(255, 255, 255, 0.18);
+    border-color: #ffffff;
 }
 
 button.btn-accent {
-    background: rgba(56, 189, 248, 0.12);
-    color: #38bdf8;
-    border-radius: 10px;
-    border: 1px solid rgba(56, 189, 248, 0.25);
-    padding: 6px 14px;
-    font-size: 12px;
+    background-color: transparent;
+    color: #888888;
+    border-radius: 3px;
+    border: 1px solid #333333;
+    padding: 5px 12px;
+    font-size: 10px;
     font-weight: 600;
+    letter-spacing: 1px;
     transition: all 150ms ease;
 }
 
 button.btn-accent:hover {
-    background: rgba(56, 189, 248, 0.22);
-    border-color: rgba(56, 189, 248, 0.45);
+    color: #ffffff;
+    border-color: #ffffff;
 }
 
 button.btn-danger {
-    background: rgba(244, 63, 94, 0.12);
-    color: #fb7185;
-    border-radius: 10px;
-    border: 1px solid rgba(244, 63, 94, 0.25);
-    padding: 6px 14px;
-    font-size: 12px;
+    background-color: transparent;
+    color: #555555;
+    border-radius: 3px;
+    border: 1px solid #2a2a2a;
+    padding: 5px 12px;
+    font-size: 10px;
     font-weight: 600;
+    letter-spacing: 1px;
     transition: all 150ms ease;
 }
 
 button.btn-danger:hover {
-    background: #f43f5e;
-    color: #ffffff;
-    border-color: #f43f5e;
-    box-shadow: 0 4px 14px rgba(244, 63, 94, 0.4);
+    background-color: #ffffff;
+    color: #0a0a0a;
+    border-color: #ffffff;
 }
 
 button.btn-refresh {
-    background: rgba(255, 255, 255, 0.05);
-    color: #94a3b8;
-    border-radius: 12px;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    padding: 8px 16px;
-    font-size: 13px;
+    background-color: transparent;
+    color: #333333;
+    border-radius: 3px;
+    border: 1px solid #1e1e1e;
+    padding: 6px 14px;
+    font-size: 11px;
     font-weight: 600;
+    letter-spacing: 1px;
     transition: all 150ms ease;
 }
 
 button.btn-refresh:hover {
-    background: rgba(99, 102, 241, 0.15);
-    color: #818cf8;
-    border-color: rgba(99, 102, 241, 0.3);
+    color: #ffffff;
+    border-color: #444444;
 }
 
 /* ── Volume Row ──────────────────────────────────────────────── */
 .hw-volume-row {
-    padding: 8px 0 2px 0;
+    padding: 6px 0 2px 0;
 }
 
 /* ── Combined Card ───────────────────────────────────────────── */
 .slaves-volume-box {
-    background-color: rgba(11, 13, 20, 0.6);
-    border-radius: 14px;
+    background-color: #0e0e0e;
+    border-radius: 3px;
     padding: 14px 16px;
-    border: 1px solid rgba(255, 255, 255, 0.06);
-    margin-top: 12px;
+    border: 1px solid #1a1a1a;
+    margin-top: 10px;
 }
 
 label.slaves-section-title {
-    font-size: 10px;
-    font-weight: 800;
-    color: #64748b;
-    letter-spacing: 1.2px;
-    margin-bottom: 12px;
+    font-size: 9px;
+    font-weight: 700;
+    color: #444444;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
 }
 
 /* ── Slave Volume Rows ───────────────────────────────────────── */
 .slave-volume-row {
-    padding: 8px 0;
+    padding: 6px 0;
 }
 
 label.slave-name-label {
-    font-size: 13px;
-    font-weight: 600;
-    color: #e2e8f0;
+    font-size: 12px;
+    font-weight: 500;
+    color: #cccccc;
+    letter-spacing: 0.3px;
 }
 
 label.slave-id-label {
-    font-size: 10px;
-    color: #475569;
+    font-size: 9px;
+    color: #333333;
     font-family: monospace;
-    margin-top: 2px;
+    margin-top: 1px;
 }
 
 label.volume-value-label {
-    font-size: 12px;
-    font-weight: 800;
-    color: #38bdf8;
-    min-width: 40px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #888888;
+    min-width: 36px;
+    letter-spacing: 0.5px;
 }
 
-/* ── GTK Scale (volume slider) ───────────────────────────────── */
+/* ── GTK Scale (volume fader) ────────────────────────────────── */
 scale.volume-slider trough {
-    background-color: rgba(255, 255, 255, 0.08);
-    border-radius: 4px;
-    min-height: 6px;
+    background-color: #1a1a1a;
+    border-radius: 1px;
+    min-height: 3px;
 }
 
 scale.volume-slider highlight {
-    background: linear-gradient(90deg, #6366f1 0%, #38bdf8 100%);
-    border-radius: 4px;
-    min-height: 6px;
+    background-color: #ffffff;
+    border-radius: 1px;
+    min-height: 3px;
 }
 
 scale.volume-slider slider {
-    background: #ffffff;
-    border: 2px solid #38bdf8;
-    border-radius: 50%;
-    min-width: 14px;
-    min-height: 14px;
-    margin: -4px 0;
-    box-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
-    transition: all 150ms ease;
+    background-color: #ffffff;
+    border: none;
+    border-radius: 2px;
+    min-width: 10px;
+    min-height: 18px;
+    margin: -8px 0;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+    transition: all 100ms ease;
 }
 
 scale.volume-slider slider:hover {
-    min-width: 16px;
-    min-height: 16px;
-    margin: -5px 0;
-    box-shadow: 0 0 14px rgba(56, 189, 248, 0.75);
+    background-color: #cccccc;
+    min-width: 12px;
+    min-height: 20px;
+    margin: -9px 0;
 }
 
 scale.volume-slider slider:active {
-    background-color: #38bdf8;
-    border-color: #ffffff;
+    background-color: #888888;
 }
 
 /* ── Empty State ─────────────────────────────────────────────── */
 label.empty-state {
-    font-size: 13px;
-    color: #475569;
-    font-weight: 500;
-    padding: 24px 0;
+    font-size: 11px;
+    color: #2a2a2a;
+    letter-spacing: 1px;
+    padding: 20px 0;
 }
